@@ -1,4 +1,4 @@
 @NullMarked
-package com.jcon.base.ui;
+package com.jcon.ui.base;
 
 import org.jspecify.annotations.NullMarked;

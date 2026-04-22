@@ -1,4 +1,4 @@
-package com.jcon.components;
+package com.jcon.ui.components;
 
 import com.vaadin.flow.component.html.ListItem;
 import com.vaadin.flow.component.html.UnorderedList;

@@ -1,4 +1,4 @@
-package com.jcon.base.ui;
+package com.jcon.ui.base;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.applayout.DrawerToggle;

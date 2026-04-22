@@ -1,8 +1,8 @@
-package com.jcon;
+package com.jcon.ui.feature;
 
-import com.jcon.base.ui.MainLayout;
-import com.jcon.components.BookingForm;
-import com.jcon.components.SelectedDatesList;
+import com.jcon.ui.components.BookingForm;
+import com.jcon.ui.components.SelectedDatesList;
+import com.jcon.ui.base.MainLayout;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;

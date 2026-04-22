@@ -1,85 +1,74 @@
-# My Application README
+# Vaadin POC — Booking System
 
-- [ ] TODO Replace or update this README with instructions relevant to your application
+This repository is a small Vaadin + Spring Boot proof-of-concept application that demonstrates a component-based
+UI layout and a feature-oriented package structure.
 
-## Project Structure
+## Overview
 
-This project has the following structure:
+The application exposes a simple booking UI on the home page where users can pick a date and add an optional
+description. The UI is split into reusable components under `src/main/java/com/jcon/components` so they can be
+recomposed or tested independently.
 
-```
-src
-├── main/java
-│   └── [application package]
-│       ├── base
-│       │   └── ui
-│       │       ├── MainLayout.java
-│       │       └── ViewTitle.java
-│       ├── examplefeature
-│       │   ├── ui
-│       │   │   └── TaskListView.java
-│       │   ├── Task.java
-│       │   ├── TaskRepository.java
-│       │   └── TaskService.java                
-│       └── Application.java     
-├── main/resources
-│   ├── META-INF
-│   │   └── resources
-│   │       ├── icons
-│   │       │   └── clipboard-check.svg
-│   │       ├── styles.css
-│   │       └── view-title.css
-│   └── application.properties 
-└── test/java
-    └── [application package]
-        └── examplefeature
-            ├── ui
-            │   └── TaskListViewTest.java
-            └── TaskServiceTest.java                 
-```
+## Key packages
 
-The main entry point into the application is `Application.java`. This class contains the `main()` method that starts up 
-the Spring Boot application.
+- `com.jcon`: application entry points and simple views.
+- `com.jcon.base.ui`: shared UI building blocks used across views (e.g. `MainLayout`).
+- `com.jcon.components`: small, focused UI components such as `BookingForm` and `SelectedDatesList`.
 
-The project follows a *feature-based package structure*, organizing code by *functional units* rather than traditional 
-architectural layers. It includes two feature packages: `base` and `examplefeature`.
+Files you will likely inspect first:
 
-* The `base` package contains classes meant for reuse across different features, either through composition or 
-  inheritance. You can use them as-is, tweak them to your needs, or remove them.
-* The `examplefeature` package is an example feature package that demonstrates the structure. It represents a 
-  *self-contained unit of functionality*, including UI components, business logic, data access, and an integration test.
-  Once you create your own features, *you'll remove this package*.
+- [src/main/java/com/jcon/MainView.java](src/main/java/com/jcon/MainView.java)
+- [src/main/java/com/jcon/components/BookingForm.java](src/main/java/com/jcon/components/BookingForm.java)
+- [src/main/java/com/jcon/components/SelectedDatesList.java](src/main/java/com/jcon/components/SelectedDatesList.java)
 
+## Components
 
-## Starting in Development Mode
+- `BookingForm` — a horizontal composite that contains a `DatePicker`, a description `TextField`, and an `Add Date`
+  button. It fires a `DateAddedEvent` when the user adds a booking.
+- `SelectedDatesList` — a thin wrapper around an `UnorderedList` that displays added dates (with optional description).
+- `MainView` — composes the components above and wires events so added dates are appended to the list.
 
-To start the application in development mode, import it into your IDE and run the `Application` class. 
-You can also start the application from the command line by running: 
+This layout keeps view code minimal and makes each component easy to reuse or test in isolation.
+
+## Running locally (development)
+
+Start the app from your IDE by running the `Application` class or use the provided wrapper:
 
 ```bash
 ./mvnw
 ```
 
-## Building for Production
+Open the app at `http://localhost:8080/` and you should see the Booking system home page.
 
-To build the application in production mode, run:
+## Build & Docker
+
+Build a production artifact:
 
 ```bash
 ./mvnw package
 ```
 
-To build a Docker image, run:
+Build Docker image:
 
 ```bash
-docker build -t my-application:latest .
+docker build -t vaadin-poc:latest .
 ```
 
-If you use commercial components, pass the license key as a build secret:
+## Development notes
 
-```bash
-docker build --secret id=proKey,src=$HOME/.vaadin/proKey .
-```
+- To add new UI components, place them under `src/main/java/com/jcon/components` and keep them focused and
+  self-contained (UI + events). Use the `ComponentEvent` pattern for communication with parent views.
+- If you need persistence, add an appropriate feature package (e.g. `com.jcon.bookings`) with service and repository
+  layers and wire it into the UI components.
+- Consider adding unit tests for components using Vaadin TestBench or plain unit tests for logic extracted from
+  components.
 
-## Next Steps
+## Next improvements
 
-The [Building Apps](https://vaadin.com/docs/v25/building-apps) guides contain hands-on advice for adding features to 
-your application.
+- Per-item remove/undo controls for booked dates.
+- Persist bookings to a repository and add a management view.
+- Responsive styling and accessibility improvements.
+
+---
+If you'd like, I can run a quick build to verify everything compiles, add per-item remove buttons, or persist
+bookings to a simple in-memory repository. Which would you prefer next?

@@ -1,6 +1,6 @@
-package com.jcon.examplefeature.ui;
+package com.jcon.ui.feature;
 
-import com.jcon.base.ui.MainLayout;
+import com.jcon.ui.base.MainLayout;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
