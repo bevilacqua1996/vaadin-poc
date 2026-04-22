@@ -6,6 +6,7 @@ import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.avatar.AvatarVariant;
 import com.vaadin.flow.component.html.Span;
+import com.jcon.base.ui.ViewTitle;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.SvgIcon;
 import com.vaadin.flow.component.orderedlayout.*;
@@ -20,19 +21,21 @@ public final class MainLayout extends AppLayout {
 
     MainLayout() {
         setPrimarySection(Section.DRAWER);
-        addToDrawer(createApplicationHeader(), createApplicationDrawer(), createApplicationFooter());
+        // place header in the navbar so its DrawerToggle remains visible
+        addToNavbar(createApplicationHeader());
+        // keep navigation and footer inside the drawer
+        addToDrawer(createApplicationDrawer(), createApplicationFooter());
     }
 
     private Component createApplicationHeader() {
-        // TODO Replace with real application logo and name
-        var appLogo = new Avatar("My Application");
+    
+        var appLogo = new Avatar("Vaadin-Poc");
         appLogo.addClassName("app-logo");
         appLogo.addThemeVariants(AvatarVariant.AURA_FILLED, AvatarVariant.XSMALL);
 
-        var appName = new Span("My Application");
-        appName.addClassName("app-name");
+        var title = new ViewTitle("Vaadin-Poc");
 
-        var header = new HorizontalLayout(appLogo, appName);
+        var header = new HorizontalLayout(appLogo, title);
         header.setAlignItems(FlexComponent.Alignment.CENTER);
         header.setPadding(true);
         return header;
@@ -54,6 +57,12 @@ public final class MainLayout extends AppLayout {
     private SideNav createSideNav() {
         var nav = new SideNav();
         nav.setMinWidth(200, Unit.PIXELS);
+        // Add some default entries so the drawer always has clickable options
+        nav.addItem(new SideNavItem("Home", ""));
+        nav.addItem(new SideNavItem("Tasks", "tasks"));
+        nav.addItem(new SideNavItem("About", "about"));
+
+        // Also include any menu entries provided by MenuConfiguration
         MenuConfiguration.getMenuEntries().forEach(entry -> nav.addItem(createSideNavItem(entry)));
         return nav;
     }
